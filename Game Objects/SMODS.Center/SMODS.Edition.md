@@ -53,6 +53,7 @@
 
 ## API methods
 
+- `calculate(self, card, context)` [(reference)](https://docs.smods.dev/API%20Documentation/Calculate-Functions)
 - `loc_vars` [(reference)](https://docs.smods.dev/API%20Documentation/Localization#Localization-functions)
   - Only `vars`, `key` and `set` return values are currently supported for editions.
 - `get_weight(self) -> number`
