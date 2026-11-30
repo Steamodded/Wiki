@@ -140,7 +140,10 @@ SMODS.current_mod.description_loc_vars = function(self)
    'some var', -- text variables (e.g. #1#)
    colours = { HEX('123ABC') } -- colour variables (e.g. {V:1})
   },
-  key = 'alternate_key', -- Get description from G.localization.descriptions.Mod[key] instead
+  key = 'alternate_key', -- Gets the name and description from G.localization.descriptions.Mod[key] instead
+  set = 'alternate_set', -- Get the name and description from G.localization.descriptions[set][key] instead
+  name_key = 'alternate_key', -- Same as `key` but only for the name *[ONLY IN DEVELOPMENT VERSIONS]*
+  name_set = 'alternate_set', -- Same as `set` but only for the name *[ONLY IN DEVELOPMENT VERSIONS]*
   scale = 1.1, -- Change text scale, default 1
   text_colour = HEX('1A2B3C'), -- Default text colour if no colour control is active
   background_colour = HEX('9876547F')
