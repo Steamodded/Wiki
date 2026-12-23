@@ -142,8 +142,8 @@ SMODS.current_mod.description_loc_vars = function(self)
   },
   key = 'alternate_key', -- Gets the name and description from G.localization.descriptions.Mod[key] instead
   set = 'alternate_set', -- Get the name and description from G.localization.descriptions[set][key] instead
-  name_key = 'alternate_key', -- Same as `key` but only for the name *[ONLY IN DEVELOPMENT VERSIONS]*
-  name_set = 'alternate_set', -- Same as `set` but only for the name *[ONLY IN DEVELOPMENT VERSIONS]*
+  name_key = 'alternate_key', -- Same as `key` but only for the name *(Added in 26.1223.0)*
+  name_set = 'alternate_set', -- Same as `set` but only for the name *(Added in 26.1223.0)*
   scale = 1.1, -- Change text scale, default 1
   text_colour = HEX('1A2B3C'), -- Default text colour if no colour control is active
   background_colour = HEX('9876547F')
@@ -331,7 +331,9 @@ end
 ```
 
 You can optionally remove the initial card from the menu by including `remove_original = true` to your return table, and you can also define a `func = function() ...` that will be run after all mods have added their cards to the menu. `G.title_top` is the `CardArea` that holds these cards.
+
 ### `mod.set_mod_badge(self, obj) -> table`
+
 *added in 26.829.0* Allows you to modify the mod's badge per object. Check `SMODS.create_mod_badges` in `utils.lua` for the default implementation.
 
 ```lua

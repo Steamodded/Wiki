@@ -246,6 +246,6 @@ Destroys the card with the vanilla food Joker animations. In most cases you shou
 
 #### `SMODS.should_use_debuffed_description(args) -> bool`
 
-*[ONLY IN DEVELOPMENT VERSIONS]*
+*(Added in 26.1223.0)*
 
 Checks if the card should display its description even if debuffed. `args` can have `vars`, a `center` or a `card` field that determines if it should based on `no_debuffed_description` in `loc_vars` (or the provided `vars`).

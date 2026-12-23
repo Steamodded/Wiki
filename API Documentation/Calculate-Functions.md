@@ -300,7 +300,6 @@ The config of this joker would be defined as `config = {extra = {chips = 5, chan
 
 As this function allows for scaling detection effects to work, it is recommended to use it instead of doing it manually, but naturally the scaling manipulation can be an undesirable effect in some cases. Therefore, you can block this from happening by adding `block_overrides` to your function call.
 
-
 ```lua
 block_overrides = {
  value = true, -- blocks modifications to the ref_value
@@ -329,7 +328,7 @@ scaling_message = {
 
 ###### Scaling
 
-By default, this function will automatically handle scaling that uses addition, subtraction, and multiplication. You can switch between these by adding an `operation` to the function call. Valid options are `operation = '-'` and `operation = 'X'` to switch to subtraction or multiplication respectively. To multiply the `scalar_value` by some number, a `scalar_factor` can be included. 
+By default, this function will automatically handle scaling that uses addition, subtraction, and multiplication. You can switch between these by adding an `operation` to the function call. Valid options are `operation = '-'` and `operation = 'X'` to switch to subtraction or multiplication respectively. To multiply the `scalar_value` by some number, a `scalar_factor` can be included.
 
 If you need an entirely custom scaling function, you can set `operation` to be a function instead. Here is an example of Canio, where `face_cards` is a number defined before the `SMODS.scale_card` function.
 
@@ -347,12 +346,12 @@ On the other side of this feature is the ability to detect and manipulate value 
 
 ```lua
 if context.scaling_card and context.scalar > 0 then
-	return {
-		message = 'Pre Scale', 
-		post = {
-			message = 'Post Scale'
-		}
-	}
+ return {
+  message = 'Pre Scale',
+  post = {
+   message = 'Post Scale'
+  }
+ }
 end
 ```
 
@@ -361,19 +360,20 @@ This example will play a message **before** the scaling event, and **after** the
 ##### Manipulating Scaling
 
 Manipulating scaling uses the same context as detection, but requires specific tables to be returned in the table. It is also possible to modify `context` directly, however this is not recommended because it's fragile.
+
 ```lua
 return {
-	override_value = X, -- this will override `context.value` with X
-	override_scalar = X, -- this will override `context.scalar` with X
-	override_message = { -- this will override the scaling_message
-		message = 'override message'
-		-- other calculation return keys here will be evaluated WITH the message timing
-		-- missing keys will be kept from the previous scaling_message table
-	},
-	post = {
-		-- other calculation return keys here will be evaluated AFTER the scaling event
-	},
-	-- other calculation return keys here will be evaluated BEFORE the scaling event
+ override_value = X, -- this will override `context.value` with X
+ override_scalar = X, -- this will override `context.scalar` with X
+ override_message = { -- this will override the scaling_message
+  message = 'override message'
+  -- other calculation return keys here will be evaluated WITH the message timing
+  -- missing keys will be kept from the previous scaling_message table
+ },
+ post = {
+  -- other calculation return keys here will be evaluated AFTER the scaling event
+ },
+ -- other calculation return keys here will be evaluated BEFORE the scaling event
 }
 ```
 
@@ -382,17 +382,17 @@ return {
 *(Added in 26.829.0)*
 A different kind of modification to a card's values is resetting a value back to its default state. `SMODS.reset_card` handles this operation much like `SMODS.scale_card` handles scaling.
 
-#### Using `SMODS.reset_card` 
+#### Using `SMODS.reset_card`
 
-##### Basic Structure 
+##### Basic Structure
 
 This example code will reset the `x_mult` value of the card to `1`. It will display a `"Reset"` message with a `G.C.FILTER` background. The amount the value resets to *could* be adjusted by other effects.
 
 ```lua
 SMODS.reset_card(card, {
-	ref_table = card.ability.extra, -- the table that has the value you are changing in
+ ref_table = card.ability.extra, -- the table that has the value you are changing in
     ref_value = "x_mult", -- the key to the value in the ref_table
-	reset_value = 1, -- the target value of the reset. If the reset value is mutable, use a separate config value for it.
+ reset_value = 1, -- the target value of the reset. If the reset value is mutable, use a separate config value for it.
 })
 ```
 
@@ -404,8 +404,8 @@ Like with scaling, you may find yourself in a situation where it is undesirable 
 
 ```lua
 block_overrides = {
-	value = true, -- blocks modifications to the reset_value
-	message = true -- blocks modifications to the reset_message
+ value = true, -- blocks modifications to the reset_value
+ message = true -- blocks modifications to the reset_message
 }
 ```
 
@@ -422,8 +422,8 @@ You can also provide your own custom message, much like returning a message from
 
 ```lua
 scaling_message = {
-	message = "Example message!",
-	colour = G.C.BLUE
+ message = "Example message!",
+ colour = G.C.BLUE
 }
 ```
 
@@ -433,7 +433,7 @@ By default, this function will simply overwrite the existing value with the `res
 
 ```lua
 operation = function(ref_table, ref_value, initial_value, reset_value)
-	ref_table[ref_value] = initial_value / reset_value
+ ref_table[ref_value] = initial_value / reset_value
 end,
 ```
 
@@ -445,12 +445,12 @@ On the other side of this feature is the ability to detect and manipulate value 
 
 ```lua
 if context.resetting_card then
-	return {
-		message = 'Pre Reset', 
-		post = {
-			message = 'Post Reset'
-		}
-	}
+ return {
+  message = 'Pre Reset',
+  post = {
+   message = 'Post Reset'
+  }
+ }
 end
 ```
 
@@ -459,18 +459,19 @@ This example will play a message **before** the scaling event, and **after** the
 ##### Manipulating Resetting
 
 Manipulating resetting uses the same context as detection, but requires specific tables to be returned in the table.
+
 ```lua
 return {
-	override_value = X, -- this will override `context.reset_value` with X
-	override_message = { -- this will override the scaling_message
-		message = 'override message'
-		-- other calculation return keys here will be evaluated WITH the message timing
-		-- missing keys will be kept from the previous reset_message table
-	},
-	post = {
-		-- other calculation return keys here will be evaluated AFTER the resetting event
-	},
-	-- other calculation return keys here will be evaluated BEFORE the resetting event
+ override_value = X, -- this will override `context.reset_value` with X
+ override_message = { -- this will override the scaling_message
+  message = 'override message'
+  -- other calculation return keys here will be evaluated WITH the message timing
+  -- missing keys will be kept from the previous reset_message table
+ },
+ post = {
+  -- other calculation return keys here will be evaluated AFTER the resetting event
+ },
+ -- other calculation return keys here will be evaluated BEFORE the resetting event
 }
 ```
 
@@ -637,7 +638,7 @@ if context.main_scoring and context.cardarea == G.play then
 ```lua
 context.cardarea, context.full_hand, context.scoring_hand, context.scoring_name, context.poker_hands
 context.main_scoring -- boolean value to flag this context, TRUE if the card is not debuffed
-context.debuffed_main_scoring -- boolean value to flag this context, TRUE if the card is debuffed *[ONLY IN DEVELOPMENT VERSIONS]*
+context.debuffed_main_scoring -- boolean value to flag this context, TRUE if the card is debuffed *(Added in 26.1223.0)*
 ```
 
 > [!NOTE]
@@ -655,7 +656,7 @@ if context.individual and context.cardarea == G.play then
 ```lua
 context.cardarea, context.full_hand, context.scoring_hand, context.scoring_name, context.poker_hands
 context.individual -- boolean value to flag this context, TRUE if the card is not debuffed
-context.debuffed_individual -- boolean value to flag this context, TRUE if the card is debuffed *[ONLY IN DEVELOPMENT VERSIONS]*
+context.debuffed_individual -- boolean value to flag this context, TRUE if the card is debuffed *(Added in 26.1223.0)*
 context.other_card -- the playing card to apply the effect to
 ```
 
@@ -675,7 +676,7 @@ if context.repetition and context.cardarea == G.play then
 ```lua
 context.cardarea, context.full_hand, context.scoring_hand, context.scoring_name, context.poker_hands
 context.repetition -- boolean value to flag this context, always TRUE if the card is not debuffed
-context.debuffed_repetition -- boolean value to flag this context, TRUE if the card is debuffed *[ONLY IN DEVELOPMENT VERSIONS]*
+context.debuffed_repetition -- boolean value to flag this context, TRUE if the card is debuffed *(Added in 26.1223.0)*
 context.repetition_only -- boolean value set to true within calculate functions on playing card modifiers
 context.card_effects -- this is a table of effects that has been calculated during context.main_scoring
 ```
@@ -782,7 +783,7 @@ context.final_scoring_step -- boolean value to flag this context, always TRUE
 
 #### context.destroy_card
 
-This context is used for marking cards to be destroyed after a hand has been played. To destroy the card you must add `remove = true` to your return table. *[ONLY IN DEVELOPMENT VERSIONS]* `remove` can also be a table with the arguments for [`SMODS.destroy_cards`](https://docs.smods.dev/API%20Documentation/Utility/#smods-destroy-cards-cards-args-table)
+This context is used for marking cards to be destroyed after a hand has been played. To destroy the card you must add `remove = true` to your return table. *(Added in 26.1223.0)* `remove` can also be a table with the arguments for [`SMODS.destroy_cards`](https://docs.smods.dev/API%20Documentation/Utility/#smods-destroy-cards-cards-args-table)
 
 ```lua
 if context.destroy_card and context.cardarea == G.play then
@@ -1465,7 +1466,7 @@ context.index -- The index of the card added (i.e. its position in the booster a
 
 #### context.booster_select_card
 
-*[ONLY IN DEVELOPMENT VERSIONS]*
+*(Added in 26.1223.0)*
 
 This context is used when a card is selected from a booster to be added to the deck (not when used).
 
@@ -1493,11 +1494,11 @@ if context.money_altered then
 ```lua
 context.money_altered -- flag to identify this context, always TRUE
 context.amount -- the amount that money has changed by
-context.initial -- the amount of money before the change *added in 26.829.0* 
+context.initial -- the amount of money before the change *added in 26.829.0*
 context.from_shop -- true if the money changed while in the shop
 context.from_tarot -- true if the money changed from using a consumeable
 context.from_scoring -- true if the money changed while scoring
-context.from_cashout -- true if the money changed from cashing out *added in 26.829.0* 
+context.from_cashout -- true if the money changed from cashing out *added in 26.829.0*
 ```
 
   >[!NOTE]
@@ -1537,7 +1538,6 @@ context.skip_blind -- flag to identify this context, always TRUE
 context.skipped_blind -- Key of the blind that was just skipped *added in 26.1002.0*
 context.skip_to -- Key of the new blind after skipping *added in 26.1002.0*
 ```
-
 
 ---
 
@@ -1685,6 +1685,7 @@ context.unchanged -- true if the new key is the same as the old key
 
 *(Added in 26.829.0)*
 This context is used when a card's values are being scaled using [`SMODS.scale_card`](#scaling-values). See [here](#responding-to-scaling) for return values specific to this context.
+
 ```lua
 if context.scaling_card then
 ```
@@ -1704,6 +1705,7 @@ context.scalar_factor -- a multiplier for the scalar.
 
 *(Added in 26.829.0)*
 This context is used when a card's values are being reset using [`SMODS.reset_card`](#resetting-values). See [here](#responding-to-resetting) for return values specific to this context.
+
 ```lua
 context.resetting_card -- flag to identify this context, always TRUE
 context.card -- the card being reset
