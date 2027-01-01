@@ -46,7 +46,6 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **swap** | swaps mult and chips during scoring or causes other cards to do so *(added in 1606b)* | *none* |
 | **retrigger** | retriggers a card at some point of scoring | **Jokers**<br>Mime, Dusk, Hack, Seltzer, Sock and Buskin, Hanging Chad<br><br>**Seals**<br>Red Seal |
 | **scaling** | scales a value on a trigger | **Jokers**<br>Ceremonial Dagger, Seltzer, Ride the Bus, Egg, Runner, Ice Cream, Constellation, Green Joker, Red Card, Madness, Square Joker, Vampire, Hologram, Rocket, Turtle Bean, Obelisk, Flash Card, Lucky Cat, Popcorn, Spare Trousers, Ramen, Castle, Campfire, Throwback, Glass Joker, Wee Joker, Hit the Road, Canio, Yorick |
-| **perma_bonus** | grants any perma bonus on a trigger *(added in 26.829.0)* | Hiker |
 | **reset** | has a value that resets | **Jokers**<br>Obelisk, Campfire, Hit the Road, Ride the Bus |
 | **suit** | trigger is affected by a suit | **Jokers**<br>Greedy Joker, Lusty Joker, Wrathful Joker, Gluttonous Joker, Smeared Joker, Castle, Ancient Joker, Seeing Double, Blackboard, Flower Pot, The Idol, Rough Gem, Bloodstone, Arrowhead, Onyx Agate<br><br>**Consumables**<br>The Star, The Moon, The Sun, The World, Sigil<br><br>**Enhancements**<br>Wild Cards<br><br>**Boss Blinds**<br>The Club, The Goad, The Head, The Window |
 | **diamonds** | trigger is affected by diamonds | **Jokers**<br>Greedy Joker, Smeared Joker, Rough Gem<br><br>**Consumables**<br>The Star<br><br>**Boss Blinds**<br>The Window |
@@ -73,8 +72,6 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **economy** | effect is based around money | **Jokers**<br>Credit Card, Chaos the Clown, Delayed Gratification, Business Card, Egg, Faceless Joker, To Do List, Cloud 9, Rocket, Gift Card, Reserved Parking, Mail-In Rebate, To the Moon, Golden Joker, Trading Card, Golden Ticket, Rough Gem, Matador, Satellite, Astronomer<br><br>**Consumables**<br>The Hermit, Temperance, Immolate<br><br>**Vouchers**<br>Clearance Sale, Liquidation, Reroll Surplus, Reroll Glut, Seed Money, Money Tree<br><br>**Tags**<br>Investment Tag, Handy Tag, Garbage Tag, Coupon Tag, D6 Tag, Speed Tag, Economy Tag<br><br>**Enhancements**<br>Gold Cards, Lucky Cards<br><br>**Seals**<br>Gold Seal |
 | **lose_economy** | effect is based around *losing* money | **Consumables**<br>Wraith<br><br>**Boss Blinds**<br>The Ox, The Tooth |
 | **generation** | generates another object on a trigger | **Jokers**<br>Marble Joker, 8 Ball, DNA, Sixth Sense, Superposition, Séance, Riff-Raff, Vagabond, Hallucination, Diet Cola, Certificate, Invisible Joker, Cartomancer, Perkeo<br><br>**Consumables**<br>The Fool, The High Priestess, The Emperor, Judgement, Familiar, Grim, Incantation, Wraith, Ankh, Cryptid<br><br>**Tags**<br>Uncommon Tag, Rare Tag, Double Tag, Top-up Tag<br><br>**Seals**<br>Blue Seal, Purple Seal |
-| **shop** | effect is based around the shop *(added in 26.829.0)* | Chaos the Clown, Flash Card, Astronomer |
-| **booster** | effect is based around booster packs *(added in 26.829.0)* | Red Card, Hallucination, Astronomer |
 | **destroy_card** | destroys another card | **Jokers**<br>Ceremonial Dagger, Madness, Trading Card<br><br>**Consumables**<br>The Hanged Ma, Familiar, Grim, Incantation, Immolate, Ankh, Hex<br><br>**Enhancements**<br>Glass Cards |
 | **hands** | effect is based around hands | **Jokers**<br>Loyalty Card, Burglar, Troubadour, Dusk, Acrobat, DNA, Vagabond<br><br>**Vouchers**<br>Grabber, Nacho Tong, Hieroglyph<br><br>**Tags**<br>Handy Tag<br><br>**Boss Blinds**<br>The Needle |
 | **discard** | effect is based around discards | **Jokers**<br>Banner, Mystic Summit, Delayed Gratification, Burglar, Faceless Joker, Green Joker, Mail-In Rebate, Drunkard, Trading Card, Ramen, Castle, Merry Andy, Hit the Road, Burnt Joker, Yorick<br><br>**Vouchers**<br>Wasteful, Recyclomancy, Petroglyph<br><br>**Tags**<br>Garbage Tag<br><br>**Boss Blinds**<br>The Hook, The Water<br><br>**Seals**<br>Purple Seal |
@@ -103,7 +100,6 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **perma_bonus** | permanently modifies the stats of cards *(added in 1606b)* | **Jokers**<br>Hiker |
 | **prevents_death** | effect prevents losing a run | **Jokers**<br>Mr. Bones |
 | **boss_blind** | effect linked to boss blinds *(added in 1606b)* | **Jokers**<br>Rocket, Luchador, Matador, Campfire, Chicot<br><br>**Vouchers**<br>Director's Cut, Retcon<br><br>**Tags**<br>Investment Tag, Boss Tag |
-| **hand_level** | affects the level of poker hands *(added in 26.829.0)* | Space Joker, Burnt Joker |
 | **debuff** | causes cards or Jokers to be debuffed, or is affected by them | **Boss Blinds**<br>The Club, The Goad, The Plant, The Head, The Window, The Pillar, Verdant Leaf, Crimson Heart |
 | **face_down** | causes cards or Jokers to be faced down, or is affected by them | **Boss Blinds**<br>The Fish, The House, The Mark, The Wheel, Amber Acorn |
 | **large_blind** | causes a Blind to have a larger scoring requirement than default | **Boss Blinds**<br>The Wall, Violet Vessel |
@@ -113,12 +109,11 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **reroll** | effect is based around rerolling the shop | **Jokers**<br>Chaos the Clown, Flash Card<br><br>**Vouchers**<br>Reroll Surplus, Reroll Glut<br><br>**Tags**<br>D6 Tag |
 | **on_sell** | triggers when card is sold | **Jokers**<br>Luchador, Diet Cola, Invisible Joker<br><br>**Boss Blinds**<br>Verdant Leaf |
 | **sell_value** | effect is based around sell value of a card | **Jokers**<br>Egg, Swashbuckler, Ceremonial Dagger, Gift Card<br><br>**Consumables**<br>Temperance<br><br>**Vouchers**<br>Clearance Sale, Liquidation |
-| **skip** | effect is based around skipping a blind  *(added in 26.829.0)* | Throwback |
-| **tag** | effect is based around tags *(added in 26.829.0)* | Diet Cola |
-| **debuff** | effect is based around debuffing cards *(added in 26.829.0)* | *none* |
-| **position** | effect is based around card positioning  *(added in 26.829.0)* | Blueprint, Brainstorm, Ceremonial Dagger, Photograph, Hanging Chad |
 | **food** | themed on food | **Jokers**<br>Gros Michel, Cavendish, Ice Cream, Ramen, Turtle Bean, Popcorn, Seltzer, Egg, Diet Cola |
 | **space** | themed on space | **Jokers**<br>Supernova, Space Joker, Constellation, Rocket, Satellite, Astronomer |
+| **normal** | normal-sized Booster Packs *(added in 26.829.0)* | **Booster Packs**<br>Arcana Pack, Celestial Pack, Standard Pack, Buffoon Pack, Spectral Pack |
+| **jumbo** | jumbo-sized Booster Packs *(added in 26.829.0)* | **Booster Packs**<br>Jumbo Arcana Pack, Jumbo Celestial Pack, Jumbo Standard Pack, Jumbo Buffoon Pack, Jumbo Spectral Pack |
+| **mega** | mega-sized Booster Packs *(added in 26.829.0)* | **Booster Packs**<br>Mega Arcana Pack, Mega Celestial Pack, Mega Standard Pack, Mega Buffoon Pack, Mega Spectral Pack |
 
 ## Vanilla Object Attributes
 
@@ -344,11 +339,11 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 
 | Booster Pack Name | Attributes |
 | ----------------- | ---------- |
-| **Arcana Pack** | tarot |
-| **Celestial Pack** | planet |
-| **Standard Pack** | playing_card |
-| **Buffoon Pack** | joker |
-| **Spectral Pack** | spectral |
+| **Arcana Pack** | tarot, normal, jumbo, mega |
+| **Celestial Pack** | planet, normal, jumbo, mega |
+| **Standard Pack** | playing_card, normal, jumbo, mega |
+| **Buffoon Pack** | joker, normal, jumbo, mega |
+| **Spectral Pack** | spectral, normal, jumbo, mega |
 
 ### Vanilla Voucher Attributes
 
