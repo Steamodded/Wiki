@@ -1,0 +1,34 @@
+# 26.1223.0
+
+- `SMODS.challenge_is_unlocked` can now take a string of the challenge key
+- Added `obj:prototype()` function to obtain the prototype of a game object ([click here](https://github.com/Steamodded/smods/pull/1559) for more information)
+- Added `obj:get_key()` function as a shorthand to get the key of a game object
+- Some fixes to DeckSkin localization
+- info queues should now correctly receive default values for vanilla objects
+- Replace vanilla card destruction code with `SMODS.destroy_cards`, which allows for more control of animations
+- Added `context.booster_select_card` which triggers when a card is selected from a booster pack
+- Added a `default` field for Rarities
+- Fix `localize({type='raw_descriptions'})` on objects with multi boxes
+- Animated stake sprites should no longer crash in runs
+- Orbital Tag should always spawn with a populated hand type
+- Added `SMODS.create_tag()` to spawn a tag
+- Fix `G.GAME.perscribed_bosses` to work as it did previously
+- Updated deck collection UI to match the new run select page, and added support for decks to contain multi box descriptions
+- Added `args.func` and `args.center` to `tutorial_info` to allow for more customisation of tutorials
+- Added new debuffed contexts, `context.debuffed_main_scoring`, `content.debuffed_individual` and `context.debuffed_repetition` to allow for debuffed playing cards to have effects
+- Added `SMODS.should_use_debuffed_description` to control whether the "Debuffed" texts are shown on debuffed cards (`loc_vars` may return `no_debuffed_description = true` to retain original text)
+- Added opacity support for UI elements to allow for gradients to have opacity support (use `colour_opacity = 0-1` in your element config, see LSP for keys for other supported elements)
+- Added `text_align` property to `DynaText` strings to allow for individualised alignment per string
+- Added duplicate detection to info_queue tooltips
+- Added `SMODS.SpriteStep` to allow for sprite manipulation via canvases, also allows for shader stacking
+- `context.modify_weights` now has the calling `args` table passed as `context.args`
+- Added `corners`, `shape` and `box_transform` properties to UI elements to allow for customisation of the shape of the element (there are further improvements coming to this in a future update)
+- Fix incorrect chip bonus calculation
+- Fix a run select crash when previous selection no longer exists
+- Added `sprite_args.update_func` for StateSprites and pass the child name as an argument to `Card:set_sprite_state`
+- Extended sticker and edition support for challenges
+- Deck and Stake names now support variables
+- Added `G.GAME.hand_buffer` and `G.GAME.discard_buffer` to allow for correct interactions for affects that modify or rely on them
+- Added more functionality for `SMODS.current_mod.description_loc_vars`
+- Added `SMODS.Tag.draw`
+- Collection UIBoxes can now be opened on any page
