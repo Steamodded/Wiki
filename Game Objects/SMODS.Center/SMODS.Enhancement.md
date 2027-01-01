@@ -103,6 +103,7 @@
   - `args.options`, can be used to provide fixed options to the pool
     - `{ keys }`, a table of keys as strings, respects original weight values
     - `{ {key = string, weight = number} }`, a table of tables, with key and weight pairs
+  - `args.no_replace`, if `true` removes any enhancement that replaces the base card.
 - `SMODS.get_enhancements(card, extra_only)`: Returns a table indexed by keys of enhancements that the given card has.
   - `Card:calculate_joker` is called for each joker with `context = { check_enhancement = true, other_card = card }`, expecting return tables in the same format to add extra enhancements. No other ways to give a card multiple enhancements are currently supported.
   - If `extra_only == true`, the card's base enhancement is excluded.
