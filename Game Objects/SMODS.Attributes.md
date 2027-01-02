@@ -90,7 +90,7 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **spectral** | related to Spectral cards | **Jokers**<br>Sixth Sense, Séance<br><br>**Vouchers**<br>Omen Globe<br><br>**Booster Packs**<br>Spectral Packs |
 | **consumable** | related to any consumables *(added in 26.829.0)* | **Jokers**<br>8 Ball, Sixth Sense, Constellation, Superposition, Séance, Vagabond, Gift Card, Hallucination, Fortune Teller, Satellite, Cartomancer, Astronomer, Perkeo<br><br>**Consumables**<br>The Fool, The High Priestess, The Emperor<br><br>**Vouchers**<br>Tarot Merchant, Tarot Tycoon, Planet Merchant, Planet Tycoon<br><br>**Seals**<br>Blue Seal, Purple Seal |
 | **consumable_slot** | related to consumable slots *(added in 26.829.0)* | **Vouchers**<br>Crystal Ball |
-| **playing_card** | effect adds playing cards to the deck | **Jokers**Marble Joker, DNA, Certificate<br><br>**Consumables**<br>Familiar, Grim, Incantation, Cryptid<br><br>**Vouchers**<br>Magic Trick, Illusion<br><br>**Booster Packs**<br>Standard Packs |
+| **playing_card** | effect adds playing cards to the deck | **Jokers**<br>Marble Joker, DNA, Certificate<br><br>**Consumables**<br>Familiar, Grim, Incantation, Cryptid<br><br>**Vouchers**<br>Magic Trick, Illusion<br><br>**Booster Packs**<br>Standard Packs |
 | **enhancements** | related to enhancements | **Jokers**<br>Golden Ticket, Marble Joker, Steel Joker, Vampire, Midas Mask, Stone Joker, Lucky Cat, Glass Joker, Driver's License<br><br>**Consumables**<br>The Magician, The Empress, The Hierophant, The Lovers, The Chariot, Justice, The Devil, The Tower, Familiar, Grim, Incantation<br><br>**Vouchers**<br>Illusion |
 | **seals** | related to seals | **Jokers**<br>Certificate<br><br>**Consumables**<br>Talisman, Deja Vu, Trance, Medium |
 | **editions** | related to editions *(added in 1606b)* | **Consumables**<br>The Wheel of Fortune, Aura, Ectoplasm, Hex<br><br>**Vouchers**<br>Hone, Glow Up, Illusion<br><br>**Tags**<br>Negative Tag, Foil Tag, Holographic Tag, Polychrome Tag |
@@ -107,7 +107,7 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **shop** | related to the shop | **Jokers**<br>Chaos the Clown, Flash Card, Astronomer<br><br>**Vouchers**<br>Overstock, Overstock Plus, Clearance Sale, Liquidation, Reroll Surplus, Reroll Glut, Tarot Merchant, Tarot Tycoon, Planet Merchant, Planet Tycoon<br><br>**Tags**<br>Voucher Tag, Coupon Tag, D6 Tag |
 | **booster** | related to Booster Packs | **Jokers**<br>Red Card, Hallucination, Astronomer<br><br>**Vouchers**<br>Omen Globe, Telescope<br><br>**Tags**<br>Standard Tag, Charm Tag, Meteor Tag, Buffoon Tag, Ethereal Tag |
 | **reroll** | effect is based around rerolling the shop | **Jokers**<br>Chaos the Clown, Flash Card<br><br>**Vouchers**<br>Reroll Surplus, Reroll Glut<br><br>**Tags**<br>D6 Tag |
-| **on_sell** | triggers when card is sold | **Jokers**<br>Luchador, Diet Cola, Invisible Joker<br><br>**Boss Blinds**<br>Verdant Leaf |
+| **on_sell** | triggers when card is sold | **Jokers**<br>Luchador, Diet Cola, Campfire, Invisible Joker<br><br>**Boss Blinds**<br>Verdant Leaf |
 | **sell_value** | effect is based around sell value of a card | **Jokers**<br>Egg, Swashbuckler, Ceremonial Dagger, Gift Card<br><br>**Consumables**<br>Temperance<br><br>**Vouchers**<br>Clearance Sale, Liquidation |
 | **food** | themed on food | **Jokers**<br>Gros Michel, Cavendish, Ice Cream, Ramen, Turtle Bean, Popcorn, Seltzer, Egg, Diet Cola |
 | **space** | themed on space | **Jokers**<br>Supernova, Space Joker, Constellation, Rocket, Satellite, Astronomer |
@@ -202,9 +202,6 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **Luchador** | on_sell, boss_blind |
 | **Photograph** | xmult, face |
 | **Gift Card** | sell_value, economy |
-| **Luchador** | on_sell, boss_blind |
-| **Photograph** | xmult, face, position |
-| **Gift Card** | sell_value, scaling, economy |
 | **Turtle Bean** | food, hand_size, scaling |
 | **Erosion** | mult, full_deck |
 | **Reserved Parking** | chance, face, economy |
@@ -230,7 +227,7 @@ Detailed here is a list of attributes that SMODS provides, along with a criteria
 | **Seltzer** | retrigger, food, scaling |
 | **Castle** | suit, discard, chips, scaling |
 | **Smiley Face** | mult, face |
-| **Campfire** | xmult, reset, scaling, boss_blind |
+| **Campfire** | xmult, reset, scaling, on_sell, boss_blind |
 | **Golden Ticket** | enhancements, economy |
 | **Mr. Bones** | prevents_death |
 | **Acrobat** | xmult, hands |
